@@ -4,17 +4,26 @@ A single-screen, four-flavour smoothie hero recreated from the supplied specific
 
 ## Run
 
-Open `index.html` directly in a browser, or serve this directory:
-
 ```sh
-python3 -m http.server 8000
+npm install
+npm run dev
 ```
 
-Then visit http://localhost:8000. No dependencies, framework, or build step.
+Open the local URL printed by Vite. Use a Node.js version supported by the installed Vite release (see `package-lock.json`).
+
+## Production build
+
+```sh
+npm run build
+npm run preview
+```
+
+The production site is generated in `dist/`. `npm run preview` serves that build locally. Use `npm ci` for reproducible dependency installation.
 
 ## Implementation
 
-- One HTML file with inline CSS and vanilla JavaScript.
+- Vite with vanilla JavaScript: `index.html` contains the markup, `src/main.js` contains the slider logic, and `src/style.css` contains the styles.
+- Existing design, image crops, and animation logic are preserved.
 - Four embedded latin WOFF2 fonts (Poppins 500/600/700 and Baloo 2 800).
 - Original transparent image sheets requested through images.higgs.ai; internet access is required for product imagery. All pieces use CSS background crops.
 - Measured 970 ms panel wipe, parallax, idle fruit motion, opening sequence, and responsive scene scaling.
